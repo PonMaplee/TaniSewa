@@ -111,7 +111,9 @@ Screenshot diambil dari build Windows dengan data contoh.
 
 ## Catatan pengumpulan
 
-- APK release sudah dibangun: `dist/TaniSewa-release.apk` (55,7 MB).
+- APK universal: `dist/TaniSewa-release.apk` (55,7 MB).
+- APK arm64 untuk HP Android modern: `dist/TaniSewa-arm64-v8a.apk` (19,2 MB).
+- APK armeabi-v7a untuk HP lama: `dist/TaniSewa-armeabi-v7a.apk` (16,8 MB).
 - Android SDK terpasang di `D:\Android\Sdk`.
 - APK memakai debug signing dari template Flutter, cukup untuk demo kelas.
 - Video demo 3 sampai 5 menit mengikuti alur di PRD dan belum direkam.
