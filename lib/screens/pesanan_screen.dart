@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../models/models.dart';
 import '../providers/app_provider.dart';
+import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 
 class PesananScreen extends StatefulWidget {
@@ -27,10 +28,16 @@ class _PesananScreenState extends State<PesananScreen> {
           appBar: AppBar(title: const Text('Pesanan')),
           floatingActionButton: FloatingActionButton.extended(
             onPressed: () => context.push('/pesanan/baru'),
+            backgroundColor: AppColors.primaryDark,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             icon: const Icon(Icons.add),
             label: const Text('Buat pesanan'),
           ),
-          body: Column(
+          body: PageBody(
+            child: Column(
             children: [
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
@@ -86,22 +93,37 @@ class _PesananScreenState extends State<PesananScreen> {
                         final statusBayar = app.statusUntuk(item);
                         return Card(
                           child: ListTile(
-                            leading: const CircleAvatar(
-                              child: Icon(Icons.receipt_long_outlined),
+                            contentPadding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 6,
+                            ),
+                            leading: const AppIconBadge(
+                              icon: Icons.receipt_long_outlined,
+                              color: AppColors.info,
+                              size: 42,
                             ),
                             title: Text(
                               '${petani?.nama ?? 'Petani'} · ${lahan?.nama ?? 'Lahan'}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13.5,
+                              ),
                             ),
                             subtitle: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
                                   '${alat?.nama ?? 'Alat'} · ${formatTanggal(item.tanggalMulai)}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall
+                                      ?.copyWith(fontSize: 11.5),
                                 ),
                                 const SizedBox(height: 6),
                                 Wrap(
                                   spacing: 6,
                                   runSpacing: 4,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
                                   children: [
                                     StatusBadge(
                                       label: item.status.label,
@@ -115,9 +137,11 @@ class _PesananScreenState extends State<PesananScreen> {
                                       formatRupiah(item.total),
                                       style: Theme.of(context)
                                           .textTheme
-                                          .bodySmall
+                                          .labelMedium
                                           ?.copyWith(
-                                            fontWeight: FontWeight.bold,
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.w800,
+                                            color: AppColors.primaryDark,
                                           ),
                                     ),
                                   ],
@@ -136,6 +160,7 @@ class _PesananScreenState extends State<PesananScreen> {
                 ),
               ),
             ],
+            ),
           ),
         );
       },

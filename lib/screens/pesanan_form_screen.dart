@@ -58,11 +58,13 @@ class _PesananFormScreenState extends State<PesananFormScreen> {
 
         return Scaffold(
           appBar: AppBar(title: const Text('Buat Pesanan')),
-          body: Form(
-            key: _formKey,
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
+          body: PageBody(
+            maxWidth: 640,
+            child: Form(
+              key: _formKey,
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
                 if (app.petani.isEmpty || alatList.isEmpty)
                   _PeringatanData(
                     pesan: app.petani.isEmpty
@@ -75,6 +77,7 @@ class _PesananFormScreenState extends State<PesananFormScreen> {
                       app.petani.isEmpty ? '/petani' : '/alat',
                     ),
                   ),
+                const SectionTitle('Penyewa dan lahan'),
                 DropdownButtonFormField<int>(
                   value: _petaniId,
                   decoration: const InputDecoration(labelText: 'Petani'),
@@ -131,6 +134,7 @@ class _PesananFormScreenState extends State<PesananFormScreen> {
                     ),
                   ),
                 const SizedBox(height: 12),
+                const SectionTitle('Alat dan jadwal'),
                 DropdownButtonFormField<int>(
                   value: _alatId,
                   decoration: const InputDecoration(labelText: 'Alat'),
@@ -264,6 +268,7 @@ class _PesananFormScreenState extends State<PesananFormScreen> {
                 ),
                 const SizedBox(height: 24),
               ],
+              ),
             ),
           ),
         );

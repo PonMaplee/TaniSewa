@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../models/models.dart';
 import '../providers/app_provider.dart';
+import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 
 class JadwalScreen extends StatefulWidget {
@@ -23,8 +24,9 @@ class _JadwalScreenState extends State<JadwalScreen> {
         final jadwalHariIni = app.jadwalTanggal(_tanggal);
         return Scaffold(
           appBar: AppBar(title: const Text('Jadwal Alat')),
-          body: ListView(
-            padding: const EdgeInsets.all(16),
+          body: PageBody(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
             children: [
               Card(
                 child: Row(
@@ -97,15 +99,22 @@ class _JadwalScreenState extends State<JadwalScreen> {
                         children: [
                           Row(
                             children: [
-                              Icon(Icons.agriculture, color: warna),
-                              const SizedBox(width: 8),
+                              AppIconBadge(
+                                icon: Icons.agriculture,
+                                color: warnaStatusAlat(alat.status),
+                                size: 38,
+                              ),
+                              const SizedBox(width: 10),
                               Expanded(
                                 child: Text(
                                   alat.nama,
                                   style: Theme.of(context)
                                       .textTheme
                                       .titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.bold),
+                                      ?.copyWith(
+                                        fontSize: 14.5,
+                                        fontWeight: FontWeight.w800,
+                                      ),
                                 ),
                               ),
                               StatusBadge(
@@ -145,9 +154,17 @@ class _JadwalScreenState extends State<JadwalScreen> {
                               return ListTile(
                                 contentPadding: EdgeInsets.zero,
                                 dense: true,
-                                leading: const Icon(Icons.event_outlined),
+                                leading: const AppIconBadge(
+                                  icon: Icons.event_outlined,
+                                  color: AppColors.info,
+                                  size: 32,
+                                ),
                                 title: Text(
                                   '${petani?.nama ?? 'Petani'} · ${lahan?.nama ?? 'Lahan'}',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 12.5,
+                                  ),
                                 ),
                                 subtitle: Text(
                                   '${formatMenit(item.menitTerpakai)} · ${pesanan?.status.label ?? ''}',
@@ -167,6 +184,7 @@ class _JadwalScreenState extends State<JadwalScreen> {
                 }),
               ],
             ],
+            ),
           ),
         );
       },

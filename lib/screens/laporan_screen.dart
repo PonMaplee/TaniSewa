@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../models/models.dart';
 import '../providers/app_provider.dart';
+import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 
 class LaporanScreen extends StatefulWidget {
@@ -61,8 +62,9 @@ class _LaporanScreenState extends State<LaporanScreen> {
 
         return Scaffold(
           appBar: AppBar(title: const Text('Laporan')),
-          body: ListView(
-            padding: const EdgeInsets.all(16),
+          body: PageBody(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
             children: [
               Card(
                 child: Row(
@@ -100,25 +102,25 @@ class _LaporanScreenState extends State<LaporanScreen> {
                   mainAxisExtent: 118,
                 ),
                 children: [
-                  _LaporanCard(
+                  StatTile(
                     label: 'Total tagihan',
                     value: formatRupiah(totalTagihan),
                     icon: Icons.receipt_long_outlined,
-                    color: const Color(0xFF1565C0),
+                    color: AppColors.info,
                   ),
-                  _LaporanCard(
+                  StatTile(
                     label: 'Diterima',
                     value: formatRupiah(totalDiterima),
                     icon: Icons.payments_outlined,
-                    color: const Color(0xFF2E7D32),
+                    color: AppColors.primary,
                   ),
-                  _LaporanCard(
+                  StatTile(
                     label: 'Piutang aktif',
                     value: formatRupiah(app.piutang),
                     icon: Icons.account_balance_wallet_outlined,
-                    color: const Color(0xFFB26A00),
+                    color: AppColors.accent,
                   ),
-                  _LaporanCard(
+                  StatTile(
                     label: 'Pesanan bulan ini',
                     value: '${pesananBulanIni.length}',
                     icon: Icons.receipt_outlined,
@@ -148,11 +150,26 @@ class _LaporanScreenState extends State<LaporanScreen> {
                         children: [
                           Row(
                             children: [
-                              Expanded(child: Text(alat?.nama ?? 'Alat')),
+                              const AppIconBadge(
+                                icon: Icons.agriculture,
+                                color: AppColors.primary,
+                                size: 32,
+                              ),
+                              const SizedBox(width: 10),
+                              Expanded(
+                                child: Text(
+                                  alat?.nama ?? 'Alat',
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 13,
+                                  ),
+                                ),
+                              ),
                               Text(
                                 formatRupiah(entry.value),
                                 style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w800,
+                                  fontSize: 12.5,
                                 ),
                               ),
                             ],
@@ -186,9 +203,21 @@ class _LaporanScreenState extends State<LaporanScreen> {
                   return Card(
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
-                      leading: const Icon(Icons.warning_amber_outlined),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 4,
+                      ),
+                      leading: const AppIconBadge(
+                        icon: Icons.warning_amber_rounded,
+                        color: AppColors.accent,
+                        size: 38,
+                      ),
                       title: Text(
                         '${petani?.nama ?? 'Petani'} · ${formatTanggal(item.tanggalMulai)}',
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                        ),
                       ),
                       subtitle: Text('Sisa ${formatRupiah(sisa)}'),
                       trailing: const Icon(Icons.chevron_right),
@@ -198,6 +227,7 @@ class _LaporanScreenState extends State<LaporanScreen> {
                 }),
               const SizedBox(height: 24),
             ],
+            ),
           ),
         );
       },
@@ -217,43 +247,4 @@ class _LaporanScreenState extends State<LaporanScreen> {
   }
 }
 
-class _LaporanCard extends StatelessWidget {
-  const _LaporanCard({
-    required this.label,
-    required this.value,
-    required this.icon,
-    required this.color,
-  });
 
-  final String label;
-  final String value;
-  final IconData icon;
-  final Color color;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      color: color.withValues(alpha: 0.08),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Icon(icon, color: color),
-            Text(
-              value,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: color,
-                  ),
-            ),
-            Text(label, style: Theme.of(context).textTheme.bodySmall),
-          ],
-        ),
-      ),
-    );
-  }
-}

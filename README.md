@@ -45,6 +45,14 @@ Contoh yang diuji:
 - intl untuk format Rupiah dan tanggal
 - sqflite_common_ffi agar bisa dijalankan di Windows saat pengembangan
 
+## Desain
+
+- Gaya Organic Biophilic: hijau pertanian dengan aksen harvest gold.
+- Palet: primary `#15803D`, accent `#CA8A04`, background `#F5F7F1`.
+- Font Plus Jakarta Sans, dibundel di `assets/fonts/`.
+- Layout responsif dengan batas lebar konten 760 px.
+- Preview Windows memakai ukuran jendela ponsel 430 x 880.
+
 ## Struktur folder
 
 ```text

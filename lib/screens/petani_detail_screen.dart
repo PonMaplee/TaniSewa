@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../models/models.dart';
 import '../providers/app_provider.dart';
+import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import 'petani_screen.dart';
 
@@ -39,10 +40,16 @@ class PetaniDetailScreen extends StatelessWidget {
           ),
           floatingActionButton: FloatingActionButton.extended(
             onPressed: () => _bukaLahanDialog(context, petaniId),
+            backgroundColor: AppColors.primaryDark,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             icon: const Icon(Icons.add),
             label: const Text('Tambah lahan'),
           ),
-          body: ListView(
+          body: PageBody(
+            child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
             children: [
               Card(
@@ -85,12 +92,28 @@ class PetaniDetailScreen extends StatelessWidget {
                   (lahan) => Card(
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
-                      leading: const CircleAvatar(
-                        child: Icon(Icons.landscape_outlined),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
                       ),
-                      title: Text(lahan.nama),
+                      leading: const AppIconBadge(
+                        icon: Icons.landscape_outlined,
+                        color: AppColors.accent,
+                        size: 42,
+                      ),
+                      title: Text(
+                        lahan.nama,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
                       subtitle: Text(
                         '${lahan.luasAre.toStringAsFixed(1)} are · ${lahan.jarakKm.toStringAsFixed(1)} km\n${lahan.lokasi ?? 'Lokasi belum diisi'}',
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(fontSize: 11.5),
                       ),
                       isThreeLine: true,
                       trailing: PopupMenuButton<String>(
@@ -114,6 +137,7 @@ class PetaniDetailScreen extends StatelessWidget {
                   ),
                 ),
             ],
+            ),
           ),
         );
       },

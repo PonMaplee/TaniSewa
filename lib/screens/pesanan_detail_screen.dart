@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../logic/pembayaran.dart';
 import '../models/models.dart';
 import '../providers/app_provider.dart';
+import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 
 class PesananDetailScreen extends StatelessWidget {
@@ -38,8 +39,9 @@ class PesananDetailScreen extends StatelessWidget {
 
         return Scaffold(
           appBar: AppBar(title: const Text('Detail Pesanan')),
-          body: ListView(
-            padding: const EdgeInsets.all(16),
+          body: PageBody(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
             children: [
               Card(
                 child: Padding(
@@ -108,7 +110,11 @@ class PesananDetailScreen extends StatelessWidget {
                   (item) => Card(
                     margin: const EdgeInsets.only(bottom: 8),
                     child: ListTile(
-                      leading: const Icon(Icons.event_outlined),
+                      leading: const AppIconBadge(
+                        icon: Icons.event_outlined,
+                        color: AppColors.info,
+                        size: 36,
+                      ),
                       title: Text(formatTanggal(item.tanggal)),
                       trailing: Text(formatMenit(item.menitTerpakai)),
                     ),
@@ -162,7 +168,11 @@ class PesananDetailScreen extends StatelessWidget {
                         ...pembayaran.map(
                           (item) => ListTile(
                             contentPadding: EdgeInsets.zero,
-                            leading: const Icon(Icons.payments_outlined),
+                            leading: const AppIconBadge(
+                              icon: Icons.payments_outlined,
+                              color: AppColors.primary,
+                              size: 34,
+                            ),
                             title: Text(formatRupiah(item.jumlah)),
                             subtitle: Text(
                               '${formatTanggal(item.tanggal)} · ${item.metode.label}'
@@ -198,6 +208,7 @@ class PesananDetailScreen extends StatelessWidget {
               ],
               const SizedBox(height: 24),
             ],
+            ),
           ),
         );
       },

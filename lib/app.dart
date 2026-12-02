@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import 'providers/app_provider.dart';
 import 'router.dart';
+import 'theme/app_theme.dart';
 
 class TaniSewaApp extends StatelessWidget {
   const TaniSewaApp({super.key});
@@ -14,17 +15,7 @@ class TaniSewaApp extends StatelessWidget {
       child: MaterialApp.router(
         title: 'TaniSewa',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(
-          useMaterial3: true,
-          colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF2E7D32),
-          ),
-          scaffoldBackgroundColor: const Color(0xFFF7F8F4),
-          cardTheme: const CardThemeData(
-            elevation: 0,
-            margin: EdgeInsets.zero,
-          ),
-        ),
+        theme: buildAppTheme(),
         routerConfig: appRouter,
       ),
     );

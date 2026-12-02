@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../models/models.dart';
 import '../providers/app_provider.dart';
+import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 
 class AlatScreen extends StatelessWidget {
@@ -19,10 +20,16 @@ class AlatScreen extends StatelessWidget {
           appBar: AppBar(title: const Text('Data Alat')),
           floatingActionButton: FloatingActionButton.extended(
             onPressed: () => _bukaDialog(context),
+            backgroundColor: AppColors.primaryDark,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             icon: const Icon(Icons.add),
             label: const Text('Tambah alat'),
           ),
-          body: Builder(
+          body: PageBody(
+            child: Builder(
             builder: (context) {
               if (app.loading && app.alat.isEmpty) {
                 return const LoadingState();
@@ -51,17 +58,34 @@ class AlatScreen extends StatelessWidget {
                   final alat = app.alat[index];
                   return Card(
                     child: ListTile(
-                      leading: CircleAvatar(
-                        child: Icon(_icon(alat.jenis)),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
                       ),
-                      title: Text(alat.nama),
+                      leading: AppIconBadge(
+                        icon: _icon(alat.jenis),
+                        color: _warna(alat.jenis),
+                        size: 42,
+                      ),
+                      title: Text(
+                        alat.nama,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+                          const SizedBox(height: 2),
                           Text(
                             '${alat.jenis.label} · ${formatRupiah(alat.tarif)} ${alat.satuan.label}',
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(fontSize: 11.5),
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 6),
                           Row(
                             children: [
                               StatusBadge(
@@ -71,7 +95,10 @@ class AlatScreen extends StatelessWidget {
                               const SizedBox(width: 8),
                               Text(
                                 alat.kode,
-                                style: Theme.of(context).textTheme.bodySmall,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .labelSmall
+                                    ?.copyWith(fontSize: 10.5),
                               ),
                             ],
                           ),
@@ -97,6 +124,7 @@ class AlatScreen extends StatelessWidget {
                 },
               );
             },
+            ),
           ),
         );
       },
@@ -109,10 +137,16 @@ class AlatScreen extends StatelessWidget {
         JenisAlat.pompaAir => Icons.water_drop_outlined,
       };
 
+  Color _warna(JenisAlat jenis) => switch (jenis) {
+        JenisAlat.traktor => AppColors.primary,
+        JenisAlat.mesinPanen => AppColors.accent,
+        JenisAlat.pompaAir => AppColors.info,
+      };
+
   Color _statusColor(StatusAlat status) => switch (status) {
-        StatusAlat.tersedia => const Color(0xFF2E7D32),
-        StatusAlat.perawatan => const Color(0xFFB26A00),
-        StatusAlat.nonaktif => const Color(0xFF616161),
+        StatusAlat.tersedia => AppColors.primary,
+        StatusAlat.perawatan => AppColors.accent,
+        StatusAlat.nonaktif => AppColors.muted,
       };
 
   Future<void> _bukaDialog(BuildContext context, {Alat? alat}) async {

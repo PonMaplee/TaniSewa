@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../models/models.dart';
 import '../providers/app_provider.dart';
+import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 
 class PetaniScreen extends StatelessWidget {
@@ -17,10 +18,16 @@ class PetaniScreen extends StatelessWidget {
           appBar: AppBar(title: const Text('Data Petani')),
           floatingActionButton: FloatingActionButton.extended(
             onPressed: () => _bukaDialog(context),
+            backgroundColor: AppColors.primaryDark,
+            foregroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
+            ),
             icon: const Icon(Icons.person_add_alt),
             label: const Text('Tambah petani'),
           ),
-          body: Builder(
+          body: PageBody(
+            child: Builder(
             builder: (context) {
               if (app.loading && app.petani.isEmpty) {
                 return const LoadingState();
@@ -44,12 +51,28 @@ class PetaniScreen extends StatelessWidget {
                   final jumlahLahan = app.lahanUntuk(petani.id!).length;
                   return Card(
                     child: ListTile(
-                      leading: const CircleAvatar(
-                        child: Icon(Icons.person_outline),
+                      contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 6,
                       ),
-                      title: Text(petani.nama),
+                      leading: const AppIconBadge(
+                        icon: Icons.person_outline_rounded,
+                        color: AppColors.info,
+                        size: 42,
+                      ),
+                      title: Text(
+                        petani.nama,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 14,
+                        ),
+                      ),
                       subtitle: Text(
                         '${petani.noHp} · $jumlahLahan lahan',
+                        style: Theme.of(context)
+                            .textTheme
+                            .bodySmall
+                            ?.copyWith(fontSize: 11.5),
                       ),
                       trailing: PopupMenuButton<String>(
                         onSelected: (value) async {
@@ -70,6 +93,7 @@ class PetaniScreen extends StatelessWidget {
                 },
               );
             },
+            ),
           ),
         );
       },
