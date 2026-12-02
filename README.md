@@ -71,6 +71,14 @@ Untuk Android, sambungkan perangkat atau emulator lalu jalankan:
 flutter run -d <device-id>
 ```
 
+## Build APK
+
+```bash
+flutter build apk --release
+```
+
+APK hasil build disalin ke `dist/TaniSewa-release.apk`.
+
 ## Pengujian
 
 ```bash
@@ -103,6 +111,7 @@ Screenshot diambil dari build Windows dengan data contoh.
 
 ## Catatan pengumpulan
 
-- APK release belum dibangun karena Android SDK belum terpasang di mesin pengembangan.
-- Setelah Android SDK tersedia, jalankan `flutter build apk --release`.
-- Video demo 3 sampai 5 menit mengikuti alur di PRD.
+- APK release sudah dibangun: `dist/TaniSewa-release.apk` (55,7 MB).
+- Android SDK terpasang di `D:\Android\Sdk`.
+- APK memakai debug signing dari template Flutter, cukup untuk demo kelas.
+- Video demo 3 sampai 5 menit mengikuti alur di PRD dan belum direkam.
