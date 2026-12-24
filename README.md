@@ -3,6 +3,7 @@
 Aplikasi Flutter untuk mengelola penyewaan traktor dan alat pertanian.
 
 **Repository:** https://github.com/PonMaplee/TaniSewa
+**Video demo:** https://www.loom.com/share/dfad19e0330f494f9b3602b4c8033296
 
 | Item | Isi |
 |---|---|
