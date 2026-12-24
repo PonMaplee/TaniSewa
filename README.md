@@ -124,4 +124,6 @@ Screenshot diambil dari build Windows dengan data contoh.
 - APK armeabi-v7a untuk HP lama: `dist/TaniSewa-armeabi-v7a.apk` (16,8 MB).
 - Android SDK terpasang di `D:\Android\Sdk`.
 - APK memakai debug signing dari template Flutter, cukup untuk demo kelas.
-- Video demo 3 sampai 5 menit mengikuti alur di PRD dan belum direkam.
+- Naskah video Loom: `docs/NASKAH_DEMO_LOOM.md`.
+- Reset data demo sebelum rekaman ulang: `docs/demo/reset-demo.ps1`.
+- Video demo 3 sampai 5 menit mengikuti alur di naskah dan belum direkam.
