@@ -122,12 +122,8 @@ Screenshot diambil dari build Windows dengan data contoh:
 |---|---|---|---|
 | <img src="docs/screenshots/01-beranda.png" width="230"> | <img src="docs/screenshots/02-pesanan.png" width="230"> | <img src="docs/screenshots/03-jadwal.png" width="230"> | <img src="docs/screenshots/04-laporan.png" width="230"> |
 
-## Catatan pengumpulan
+## Demo
 
-- APK universal: [TaniSewa-release.apk](https://github.com/PonMaplee/TaniSewa/releases/latest/download/TaniSewa-release.apk) (55,8 MB).
-- APK arm64 untuk HP Android modern: [TaniSewa-arm64-v8a.apk](https://github.com/PonMaplee/TaniSewa/releases/latest/download/TaniSewa-arm64-v8a.apk) (19,2 MB).
-- APK armeabi-v7a untuk HP lama: [TaniSewa-armeabi-v7a.apk](https://github.com/PonMaplee/TaniSewa/releases/latest/download/TaniSewa-armeabi-v7a.apk) (16,9 MB).
-- APK memakai debug signing dari template Flutter, cukup untuk demo kelas.
-- Naskah video Loom: `docs/NASKAH_DEMO_LOOM.md`.
-- Reset data demo sebelum rekaman ulang: `docs/demo/reset-demo.ps1`.
-- Video demo 3 sampai 5 menit mengikuti alur di naskah dan belum direkam.
+- Naskah video Loom: [docs/NASKAH_DEMO_LOOM.md](docs/NASKAH_DEMO_LOOM.md).
+- Data contoh dan reset sebelum rekaman ulang: [docs/demo/reset-demo.ps1](docs/demo/reset-demo.ps1).
+- APK memakai debug signing dari template Flutter.
