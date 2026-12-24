@@ -2,6 +2,8 @@
 
 Aplikasi Flutter untuk mengelola penyewaan traktor dan alat pertanian.
 
+**Repository:** https://github.com/PonMaplee/TaniSewa
+
 | Item | Isi |
 |---|---|
 | Nama | I Nyoman Gede Darmayasa Tangkas |
@@ -85,7 +87,13 @@ flutter run -d <device-id>
 flutter build apk --release
 ```
 
-APK hasil build disalin ke `dist/TaniSewa-release.apk`.
+APK release tersedia di halaman [Releases](https://github.com/PonMaplee/TaniSewa/releases/latest):
+
+| File | Ukuran | Untuk |
+|---|---|---|
+| [TaniSewa-release.apk](https://github.com/PonMaplee/TaniSewa/releases/latest/download/TaniSewa-release.apk) | 55,8 MB | Universal, semua perangkat |
+| [TaniSewa-arm64-v8a.apk](https://github.com/PonMaplee/TaniSewa/releases/latest/download/TaniSewa-arm64-v8a.apk) | 19,2 MB | HP Android modern |
+| [TaniSewa-armeabi-v7a.apk](https://github.com/PonMaplee/TaniSewa/releases/latest/download/TaniSewa-armeabi-v7a.apk) | 16,9 MB | HP lama |
 
 ## Pengujian
 
@@ -108,21 +116,17 @@ Status saat ini: 21 unit test lulus dan `flutter analyze` tanpa masalah.
 
 ## Screenshot
 
-Screenshot sudah tersedia di `docs/screenshots/`:
+Screenshot diambil dari build Windows dengan data contoh:
 
-- `01-beranda.png`
-- `02-pesanan.png`
-- `03-jadwal.png`
-- `04-laporan.png`
-
-Screenshot diambil dari build Windows dengan data contoh.
+| Beranda | Pesanan | Jadwal | Laporan |
+|---|---|---|---|
+| <img src="docs/screenshots/01-beranda.png" width="230"> | <img src="docs/screenshots/02-pesanan.png" width="230"> | <img src="docs/screenshots/03-jadwal.png" width="230"> | <img src="docs/screenshots/04-laporan.png" width="230"> |
 
 ## Catatan pengumpulan
 
-- APK universal: `dist/TaniSewa-release.apk` (55,7 MB).
-- APK arm64 untuk HP Android modern: `dist/TaniSewa-arm64-v8a.apk` (19,2 MB).
-- APK armeabi-v7a untuk HP lama: `dist/TaniSewa-armeabi-v7a.apk` (16,8 MB).
-- Android SDK terpasang di `D:\Android\Sdk`.
+- APK universal: [TaniSewa-release.apk](https://github.com/PonMaplee/TaniSewa/releases/latest/download/TaniSewa-release.apk) (55,8 MB).
+- APK arm64 untuk HP Android modern: [TaniSewa-arm64-v8a.apk](https://github.com/PonMaplee/TaniSewa/releases/latest/download/TaniSewa-arm64-v8a.apk) (19,2 MB).
+- APK armeabi-v7a untuk HP lama: [TaniSewa-armeabi-v7a.apk](https://github.com/PonMaplee/TaniSewa/releases/latest/download/TaniSewa-armeabi-v7a.apk) (16,9 MB).
 - APK memakai debug signing dari template Flutter, cukup untuk demo kelas.
 - Naskah video Loom: `docs/NASKAH_DEMO_LOOM.md`.
 - Reset data demo sebelum rekaman ulang: `docs/demo/reset-demo.ps1`.
