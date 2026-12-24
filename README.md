@@ -124,6 +124,7 @@ Screenshot diambil dari build Windows dengan data contoh:
 
 ## Demo
 
-- Naskah video Loom: [docs/NASKAH_DEMO_LOOM.md](docs/NASKAH_DEMO_LOOM.md).
+- Naskah video Loom ringkas: [docs/NASKAH_LOOM_RINGKAS.md](docs/NASKAH_LOOM_RINGKAS.md).
+- Naskah lengkap dan persiapan tanya jawab: [docs/NASKAH_DEMO_LOOM.md](docs/NASKAH_DEMO_LOOM.md).
 - Data contoh dan reset sebelum rekaman ulang: [docs/demo/reset-demo.ps1](docs/demo/reset-demo.ps1).
 - APK memakai debug signing dari template Flutter.
